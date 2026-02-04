@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Surprise 💖</title>
+<style>
+body {
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+#startBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#proposal {
+    display: none;
+}
+
+#yes {
+    background-color: #4CAF50;
+    color: white;
+}
+
+#no {
+    background-color: #ff4d6d;
+    color: white;
+    position: absolute;
+}
+
+#result {
+    display: none;
+    font-size: 24px;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="nameSection">
+    <h2>💖 Valentine Special 💖</h2>
+    <input type="text" id="yourName" placeholder="Your Name"><br>
+    <input type="text" id="targetName" placeholder="Valentine Name"><br>
+    <button id="startBtn" onclick="startProposal()">Start 💕</button>
+</div>
+
+<div class="container" id="proposal">
+    <h2 id="question"></h2>
+    <button id="yes" onclick="acceptLove()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 💔</button>
+</div>
+
+<div class="container" id="result">
+    <h2>Yayyy!!! 💖🥰</h2>
+    <p>You just made my Valentine's Day super special! 💞</p>
+</div>
+
+<script>
+function startProposal() {
+    let yourName = document.getElementById("yourName").value;
+    let targetName = document.getElementById("targetName").value;
+
+    if (yourName === "" || targetName === "") {
+        alert("Please enter both names!");
+        return;
+    }
+
+    document.getElementById("nameSection").style.display = "none";
+    document.getElementById("proposal").style.display = "block";
+    document.getElementById("question").innerText =
+        "Dear " + targetName + ", will you be my Valentine? 💘";
+}
+
+function moveNo() {
+    let noBtn = document.getElementById("no");
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function acceptLove() {
+    document.getElementById("proposal").style.display = "none";
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
